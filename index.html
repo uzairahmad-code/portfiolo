@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzair ahmed — Backend Developer | PHP Laravel Developer</title>
+<meta name="description" content="Uzair Ahmed is a Backend Developer specializing in PHP, Laravel and API development, with professional experience at Techline Programmers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --bg-alt:#0d0c14;
+    --surface:#14121c;
+    --surface-2:#1a1826;
+    --border:rgba(139,92,246,0.16);
+    --border-strong:rgba(196,181,253,0.35);
+    --violet-900:#3b1573;
+    --violet-700:#5b21b6;
+    --violet-500:#8b5cf6;
+    --violet-400:#a78bfa;
+    --violet-300:#c4b5fd;
+    --text:#eae7f2;
+    --text-muted:#948fa8;
+    --text-dim:#5f5a72;
+    --success:#34d399;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(91,33,182,0.30), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 20%, rgba(139,92,246,0.14), transparent 55%),
+      radial-gradient(ellipse 800px 600px at 0% 80%, rgba(76,29,149,0.20), transparent 55%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .noise{
+    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  section, header, footer{position:relative; z-index:2;}
+  ::selection{background:var(--violet-500); color:#fff;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media(max-width:640px){.container{padding:0 20px;}}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--violet-400);
+    letter-spacing:0.02em;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--violet-500); box-shadow:0 0 10px var(--violet-500);}
+
+  h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em;}
+  .section-title{font-size:clamp(1.7rem,3.4vw,2.6rem); margin-bottom:16px; color:#fff;}
+  .section-sub{color:var(--text-muted); max-width:560px; margin-bottom:56px; font-size:1.02rem;}
+  .accent{color:var(--violet-400);}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter:blur(14px) saturate(140%);
+    background:rgba(10,10,15,0.55);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .navbar.scrolled{border-bottom-color:var(--border); background:rgba(10,10,15,0.82);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1180px; margin:0 auto;}
+  .logo{font-family:var(--font-mono); font-weight:600; font-size:1.05rem; color:#fff; display:flex; align-items:center; gap:2px;}
+  .logo .brk{color:var(--violet-400);}
+  .nav-links{display:flex; gap:34px; list-style:none;}
+  .nav-links a{
+    font-size:0.9rem; color:var(--text-muted); font-weight:500; position:relative; padding:4px 0;
+    transition:color .25s ease;
+  }
+  .nav-links a::after{content:'';position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--violet-400); transition:width .25s ease;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:var(--font-mono); font-size:0.82rem; padding:9px 18px; border-radius:6px;
+    border:1px solid var(--border-strong); color:var(--violet-300);
+    transition:all .25s ease;
+  }
+  .nav-cta:hover{background:var(--violet-500); color:#fff; border-color:var(--violet-500);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; z-index:120;}
+  .nav-toggle span{width:24px; height:2px; background:var(--text); transition:all .3s ease;}
+  @media(max-width:860px){
+    .nav-links, .nav-cta.desktop-only{display:none;}
+    .nav-toggle{display:flex;}
+    .mobile-menu{
+      position:fixed; inset:0 0 0 auto; width:78%; max-width:320px; height:100vh;
+      background:var(--bg-alt); border-left:1px solid var(--border);
+      transform:translateX(100%); transition:transform .35s cubic-bezier(.16,.8,.3,1);
+      display:flex; flex-direction:column; gap:28px; padding:100px 32px; z-index:110;
+    }
+    .mobile-menu.open{transform:translateX(0);}
+    .mobile-menu a{font-family:var(--font-display); font-size:1.3rem; color:var(--text);}
+    .menu-backdrop{position:fixed; inset:0; background:rgba(0,0,0,0.5); opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:105;}
+    .menu-backdrop.open{opacity:1; pointer-events:auto;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; padding:130px 0 80px;
+    position:relative;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr; gap:56px;}}
+  .hero-name{font-size:clamp(2.4rem,5.6vw,4rem); line-height:1.05; color:#fff; margin-bottom:18px;}
+  .hero-role{
+    font-family:var(--font-mono); font-size:clamp(1rem,2vw,1.2rem); color:var(--violet-300);
+    margin-bottom:24px; display:flex; align-items:center; flex-wrap:wrap; gap:10px;
+  }
+  .hero-role .cursor{display:inline-block; width:2px; height:1.1em; background:var(--violet-400); animation:blink 1s step-end infinite; vertical-align:middle;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero-intro{color:var(--text-muted); max-width:520px; font-size:1.05rem; margin-bottom:36px;}
+  .hero-btns{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-body); font-weight:600; font-size:0.94rem; padding:14px 28px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:1px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+  }
+  .btn-primary{background:linear-gradient(135deg, var(--violet-500), var(--violet-700)); color:#fff; box-shadow:0 8px 24px -8px rgba(139,92,246,0.6);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px -6px rgba(139,92,246,0.75);}
+  .btn-ghost{border-color:var(--border-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--violet-400); background:rgba(139,92,246,0.08); transform:translateY(-2px);}
+
+  .hero-visual{position:relative; display:flex; justify-content:center;}
+  .avatar-ring{
+    position:relative; width:min(320px,80vw); aspect-ratio:1/1; border-radius:32px;
+    background:linear-gradient(155deg, rgba(139,92,246,0.18), rgba(20,18,28,0.4));
+    border:1px solid var(--border-strong);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 30px 60px -20px rgba(76,29,149,0.5);
+  }
+  .avatar-ring::before{
+    content:''; position:absolute; inset:-1px; border-radius:32px; padding:1px;
+    background:conic-gradient(from 0deg, var(--violet-500), transparent 30%, var(--violet-400), transparent 70%, var(--violet-500));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:spin 6s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .avatar-inner{
+    width:88%; height:88%; border-radius:26px; background:var(--surface);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-display);
+    font-size:5rem; font-weight:700; color:var(--violet-300); overflow:hidden;
+  }
+  .terminal{
+    position:absolute; bottom:-30px; left:-30px; width:230px;
+    background:rgba(20,18,28,0.92); border:1px solid var(--border); border-radius:10px;
+    box-shadow:0 20px 40px -15px rgba(0,0,0,0.6); backdrop-filter:blur(10px);
+    font-family:var(--font-mono); font-size:0.72rem; overflow:hidden;
+  }
+  @media(max-width:520px){.terminal{left:0; bottom:-24px; width:200px;}}
+  .terminal-bar{display:flex; gap:6px; padding:9px 12px; border-bottom:1px solid var(--border);}
+  .terminal-bar span{width:8px; height:8px; border-radius:50%; background:var(--text-dim);}
+  .terminal-body{padding:12px 14px; color:var(--text-muted); line-height:1.7;}
+  .terminal-body .k{color:var(--violet-400);}
+  .terminal-body .s{color:var(--success);}
+
+  .scroll-cue{
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim);
+  }
+  .scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--violet-500), transparent); animation:scrolldown 1.8s ease-in-out infinite;}
+  @keyframes scrolldown{0%{transform:scaleY(0); transform-origin:top;}50%{transform:scaleY(1); transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  /* ---------- Section base ---------- */
+  section.pad{padding:130px 0;}
+  @media(max-width:640px){section.pad{padding:90px 0;}}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr; gap:40px;}}
+  .about-text p{color:var(--text-muted); margin-bottom:18px; font-size:1.03rem;}
+  .about-stats{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:36px;}
+  .stat-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .stat-card:hover{border-color:var(--border-strong); transform:translateY(-4px);}
+  .stat-num{font-family:var(--font-display); font-size:1.8rem; color:#fff; font-weight:700;}
+  .stat-label{font-size:0.82rem; color:var(--text-muted); margin-top:4px;}
+  .code-block{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:0; overflow:hidden;
+    box-shadow:0 20px 50px -25px rgba(0,0,0,0.6);
+  }
+  .code-block .terminal-bar{background:rgba(255,255,255,0.02);}
+  .code-block pre{
+    padding:22px 24px; font-family:var(--font-mono); font-size:0.86rem; line-height:1.9; color:var(--text-muted);
+    overflow-x:auto;
+  }
+  .code-block .cm{color:var(--text-dim);}
+  .code-block .kw{color:var(--violet-400);}
+  .code-block .st{color:var(--success);}
+  .code-block .fn{color:var(--violet-300);}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media(max-width:900px){.skills-grid{grid-template-columns:1fr; }}
+  .skill-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px;
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .skill-card:hover{transform:translateY(-6px); border-color:var(--border-strong); box-shadow:0 24px 50px -22px rgba(139,92,246,0.35);}
+  .skill-card-head{display:flex; align-items:center; gap:12px; margin-bottom:22px;}
+  .skill-icon{
+    width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg, rgba(139,92,246,0.25), rgba(76,29,149,0.15));
+    border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--violet-300);
+    flex-shrink:0;
+  }
+  .skill-card h3{font-size:1.1rem; color:#fff;}
+  .skill-tags{display:flex; flex-wrap:wrap; gap:9px;}
+  .tag{
+    font-family:var(--font-mono); font-size:0.78rem; padding:7px 13px; border-radius:20px;
+    border:1px solid var(--border); color:var(--text-muted); transition:all .25s ease; cursor:default;
+  }
+  .tag:hover{color:var(--violet-300); border-color:var(--violet-400); background:rgba(139,92,246,0.08);}
+
+  /* ---------- Experience ---------- */
+  .timeline{position:relative; max-width:760px; margin:0 auto; padding-left:36px;}
+  .timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--violet-500), transparent);}
+  .timeline-item{position:relative; padding-bottom:6px;}
+  .timeline-dot{
+    position:absolute; left:-36px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--violet-500); box-shadow:0 0 0 4px rgba(139,92,246,0.15);
+  }
+  .exp-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:30px 34px;
+  }
+  .exp-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px;}
+  .exp-role{font-size:1.2rem; color:#fff; font-family:var(--font-display);}
+  .exp-company{color:var(--violet-400); font-family:var(--font-mono); font-size:0.88rem; margin-top:4px;}
+  .exp-badge{font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); border:1px solid var(--border); padding:5px 12px; border-radius:20px;}
+  .exp-list{list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:10px;}
+  .exp-list li{color:var(--text-muted); font-size:0.96rem; padding-left:20px; position:relative;}
+  .exp-list li::before{content:'▹'; position:absolute; left:0; color:var(--violet-400);}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media(max-width:940px){.projects-grid{grid-template-columns:1fr; max-width:480px; margin:0 auto;}}
+  .project-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .project-card:hover{transform:translateY(-8px); border-color:var(--border-strong); box-shadow:0 30px 60px -25px rgba(139,92,246,0.4);}
+  .project-thumb{
+    height:170px; position:relative; overflow:hidden;
+    background:
+      linear-gradient(155deg, rgba(139,92,246,0.28), rgba(20,18,28,0.9)),
+      repeating-linear-gradient(45deg, rgba(139,92,246,0.06) 0 2px, transparent 2px 14px);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .project-thumb span{font-family:var(--font-mono); font-size:0.82rem; color:var(--violet-300); letter-spacing:0.03em; z-index:2;}
+  .project-thumb::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, var(--surface), transparent 60%);}
+  .project-body{padding:26px 26px 28px; display:flex; flex-direction:column; gap:14px; flex:1;}
+  .project-body h3{color:#fff; font-size:1.15rem;}
+  .project-body p{color:var(--text-muted); font-size:0.93rem; flex:1;}
+  .project-tech{display:flex; flex-wrap:wrap; gap:7px;}
+  .project-tech span{font-family:var(--font-mono); font-size:0.72rem; color:var(--violet-300); background:rgba(139,92,246,0.1); border:1px solid var(--border); padding:4px 10px; border-radius:6px;}
+  .project-link{display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:600; color:var(--violet-300); margin-top:4px;}
+  .project-link svg{transition:transform .25s ease;}
+  .project-link:hover svg{transform:translate(3px,-3px);}
+  .project-link.disabled{color:var(--text-dim); pointer-events:none;}
+
+  /* ---------- Expertise ---------- */
+  .expertise-wrap{
+    background:linear-gradient(155deg, rgba(91,33,182,0.16), rgba(20,18,28,0.4));
+    border:1px solid var(--border); border-radius:24px; padding:56px 48px;
+  }
+  @media(max-width:640px){.expertise-wrap{padding:40px 26px;}}
+  .expertise-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:34px 40px; margin-top:20px;}
+  @media(max-width:760px){.expertise-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.expertise-grid{grid-template-columns:1fr;}}
+  .expertise-item{display:flex; flex-direction:column; gap:10px;}
+  .expertise-top{display:flex; align-items:center; justify-content:space-between;}
+  .expertise-top h4{font-size:1rem; color:#fff; font-weight:600;}
+  .expertise-pct{font-family:var(--font-mono); font-size:0.82rem; color:var(--violet-400);}
+  .bar{height:5px; border-radius:4px; background:rgba(255,255,255,0.06); overflow:hidden;}
+  .bar-fill{height:100%; border-radius:4px; background:linear-gradient(90deg, var(--violet-700), var(--violet-400)); width:0%; transition:width 1.4s cubic-bezier(.16,.8,.3,1);}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px;}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr; gap:44px;}}
+  .contact-info p{color:var(--text-muted); margin-bottom:28px;}
+  .contact-list{display:flex; flex-direction:column; gap:16px;}
+  .contact-row{display:flex; align-items:center; gap:14px; color:var(--text-muted); font-size:0.94rem;}
+  .contact-icon{
+    width:38px; height:38px; border-radius:9px; background:var(--surface); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--violet-400); flex-shrink:0;
+  }
+  .social-row{display:flex; gap:12px; margin-top:30px;}
+  .social-btn{
+    width:42px; height:42px; border-radius:10px; border:1px solid var(--border); background:var(--surface);
+    display:flex; align-items:center; justify-content:center; color:var(--text-muted);
+    transition:all .25s ease;
+  }
+  .social-btn:hover{color:var(--violet-300); border-color:var(--violet-400); transform:translateY(-3px);}
+  .form-card{background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:36px;}
+  @media(max-width:480px){.form-card{padding:26px;}}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px;}
+  @media(max-width:520px){.form-row{grid-template-columns:1fr;}}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{font-size:0.8rem; color:var(--text-muted); font-family:var(--font-mono);}
+  .field input, .field textarea{
+    background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:9px; padding:13px 15px;
+    color:var(--text); font-family:var(--font-body); font-size:0.94rem; resize:vertical;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--violet-400); background:rgba(139,92,246,0.05);}
+  .field-full{margin-bottom:22px;}
+  .form-note{font-size:0.82rem; color:var(--text-dim); margin-top:14px;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--border); padding:56px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:44px;}
+  @media(max-width:700px){.footer-grid{grid-template-columns:1fr; gap:32px;}}
+  .footer-brand p{color:var(--text-muted); font-size:0.92rem; margin-top:12px; max-width:320px;}
+  .footer-heading{font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); margin-bottom:16px; letter-spacing:0.03em;}
+  .footer-links{list-style:none; display:flex; flex-direction:column; gap:11px;}
+  .footer-links a{color:var(--text-muted); font-size:0.92rem; transition:color .25s ease;}
+  .footer-links a:hover{color:var(--violet-300);}
+  .footer-bottom{
+    border-top:1px solid var(--border); padding-top:24px; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--text-dim);
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--violet-400); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">&lt;<span class="brk">MA</span>/&gt;</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta desktop-only">Let's Talk</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">AVAILABLE FOR BACKEND ENGINEERING WORK</p>
+      <h1 class="hero-name">Uzair Ahmed</h1>
+      <p class="hero-role"><span>Backend Developer&nbsp;|&nbsp;PHP Laravel Developer</span><span class="cursor"></span></p>
+      <p class="hero-intro">I build reliable server-side systems and APIs with PHP and Laravel — from database schema to production deployment. Currently building web platforms and CRM tools at Techline Programmers.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="avatar-ring">
+        <div class="avatar-inner">UA</div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <div class="terminal-body">
+          <div>$ whoami</div>
+          <div><span class="k">role</span>: <span class="s">"Backend Dev"</span></div>
+          <div><span class="k">stack</span>: <span class="s">"PHP/Laravel"</span></div>
+          <div>$ status <span class="k">--available</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</header>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="eyebrow">// ABOUT ME</p>
+        <h2 class="section-title">Backend engineering, <span class="accent">built to last</span>.</h2>
+        <div class="about-text">
+          <p>I'm a backend developer focused on PHP and the Laravel framework, with hands-on professional experience building and maintaining production web applications. My work centers on clean server-side architecture, database design, and dependable API development.</p>
+          <p>At <strong style="color:#fff">Techline Programmers</strong>, a software house, I've contributed to multiple live projects — including business websites and a Customer Relationship Management (CRM) system — handling everything from backend logic to database integration.</p>
+          <p>I care about writing code that's maintainable and systems that hold up under real usage, not just demos.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Projects delivered at Techline Programmers</div></div>
+          <div class="stat-card"><div class="stat-num">PHP</div><div class="stat-label">Core specialization, Laravel framework</div></div>
+        </div>
+      </div>
+      <div class="code-block reveal">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <pre><span class="cm">// Developer.php</span>
+<span class="kw">class</span> <span class="fn">Developer</span> {
+  <span class="kw">public</span> <span class="cm">$name</span> = <span class="st">' Uzair Ahmed'</span>;
+  <span class="kw">public</span> <span class="cm">$role</span>  = <span class="st">'Backend Developer'</span>;
+  <span class="kw">public</span> <span class="cm">$stack</span> = [
+    <span class="st">'PHP'</span>, <span class="st">'Laravel'</span>,
+    <span class="st">'MySQL'</span>, <span class="st">'REST APIs'</span>
+  ];
+  <span class="kw">public</span> <span class="cm">$company</span> = <span class="st">'Techline Programmers'</span>;
+
+  <span class="kw">public function</span> <span class="fn">approach</span>() {
+    <span class="kw">return</span> <span class="st">'clean, reliable, maintainable'</span>;
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="pad" id="skills" style="background:var(--bg-alt);">
+  <div class="container">
+    <p class="eyebrow reveal">// TECHNICAL SKILLS</p>
+    <h2 class="section-title reveal">Tools I work with</h2>
+    <p class="section-sub reveal">A full-stack toolkit anchored in backend engineering — from database to interface.</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-head">
+          <div class="skill-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Frontend Development</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+          <span class="tag">Bootstrap</span><span class="tag">jQuery</span><span class="tag">React.js</span><span class="tag">Angular.js</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-head">
+          <div class="skill-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Backend Development</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">ASP.NET</span>
+          <span class="tag">Express.js</span><span class="tag">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-head">
+          <div class="skill-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <h3>Databases</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="pad" id="experience">
+  <div class="container">
+    <p class="eyebrow reveal">// EXPERIENCE</p>
+    <h2 class="section-title reveal">Where I've worked</h2>
+    <p class="section-sub reveal">Professional experience building production web systems.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-top">
+            <div>
+              <div class="exp-role">Software Developer / Backend Developer</div>
+              <div class="exp-company">Techline Programmers — Software House</div>
+            </div>
+            <span class="exp-badge">Professional Experience</span>
+          </div>
+          <ul class="exp-list">
+            <li>Worked on multiple web development projects using PHP and Laravel.</li>
+            <li>Contributed to <strong style="color:#fff">786tax.com</strong>, a tax-related business website.</li>
+            <li>Contributed to <strong style="color:#fff">kasbati.co</strong>, a business web platform.</li>
+            <li>Developed backend components for a Customer Relationship Management (CRM) system.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="pad" id="projects" style="background:var(--bg-alt);">
+  <div class="container">
+    <p class="eyebrow reveal">// PROJECTS</p>
+    <h2 class="section-title reveal">Selected work</h2>
+    <p class="section-sub reveal">Projects delivered during my time at Techline Programmers.</p>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-thumb"><span>786tax.com</span></div>
+        <div class="project-body">
+          <h3>786tax.com</h3>
+          <p>A business website built with backend support for its web presence and functionality.</p>
+          <div class="project-tech"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
+          <a href="https://786tax.com" target="_blank" rel="noopener" class="project-link">
+            View Project
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb"><span>kasbati.co</span></div>
+        <div class="project-body">
+          <h3>kasbati.co</h3>
+          <p>A web platform developed with a PHP/Laravel backend as part of the Techline Programmers team.</p>
+          <div class="project-tech"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
+          <a href="https://kasbati.co" target="_blank" rel="noopener" class="project-link">
+            View Project
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb"><span>CRM System</span></div>
+        <div class="project-body">
+          <h3>CRM System</h3>
+          <p>A Customer Relationship Management system built to help manage customer data and business workflows.</p>
+          <div class="project-tech"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
+          <span class="project-link disabled">Internal Project</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="pad" id="expertise">
+  <div class="container">
+    <div class="expertise-wrap reveal">
+      <p class="eyebrow">// TECHNICAL EXPERTISE</p>
+      <h2 class="section-title" style="margin-bottom:0;">Core strengths</h2>
+      <div class="expertise-grid">
+        <div class="expertise-item">
+          <div class="expertise-top"><h4>PHP</h4><span class="expertise-pct">Core</span></div>
+          <div class="bar"><div class="bar-fill" data-fill="95%"></div></div>
+        </div>
+        <div class="expertise-item">
+          <div class="expertise-top"><h4>Laravel</h4><span class="expertise-pct">Core</span></div>
+          <div class="bar"><div class="bar-fill" data-fill="92%"></div></div>
+        </div>
+        <div class="expertise-item">
+          <div class="expertise-top"><h4>MySQL</h4><span class="expertise-pct">Strong</span></div>
+          <div class="bar"><div class="bar-fill" data-fill="88%"></div></div>
+        </div>
+        <div class="expertise-item">
+          <div class="expertise-top"><h4>Backend APIs</h4><span class="expertise-pct">Strong</span></div>
+          <div class="bar"><div class="bar-fill" data-fill="90%"></div></div>
+        </div>
+        <div class="expertise-item">
+          <div class="expertise-top"><h4>JavaScript</h4><span class="expertise-pct">Proficient</span></div>
+          <div class="bar"><div class="bar-fill" data-fill="78%"></div></div>
+        </div>
+        <div class="expertise-item">
+          <div class="expertise-top"><h4>Node.js / Express</h4><span class="expertise-pct">Proficient</span></div>
+          <div class="bar"><div class="bar-fill" data-fill="75%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad" id="contact" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p class="eyebrow">// GET IN TOUCH</p>
+        <h2 class="section-title">Let's build something reliable.</h2>
+        <p>Open to backend development roles and PHP/Laravel projects. Reach out through the form or any of the channels below.</p>
+        <div class="contact-list">
+          <div class="contact-row">
+            <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg></div>
+            <span>[ uzairahmed.code@gmail.com]</span>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg></div>
+            <span>[  03144253006 ]</span>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <span>[ Orangi town karachi ]</span>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="#" class="social-btn" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="social-btn" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+          <a href="mailto:uzairahmed.code@gmail.com" class="social-btn" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg></a>
+        </div>
+      </div>
+      <form class="form-card reveal" id="contactForm">
+        <div class="form-row">
+          <div class="field"><label for="name">Name</label><input id="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" required></div>
+        </div>
+        <div class="field field-full"><label for="subject">Subject</label><input id="subject" type="text" placeholder="What's this about?" required></div>
+        <div class="field field-full"><label for="message">Message</label><textarea id="message" rows="5" placeholder="Tell me about your project..." required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message</button>
+        <p class="form-note">This form is a UI demo — connect it to your preferred backend or email service to receive messages.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">&lt;<span class="brk">MA</span>/&gt;</a>
+        <p> Uzair Ahmed   — Backend Developer | PHP Laravel Developer. Building dependable server-side systems, one project at a time.</p>
+      </div>
+      <div>
+        <div class="footer-heading">NAVIGATE</div>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">CONNECT</div>
+        <ul class="footer-links">
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#contact">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Uzair Ahmed. All rights reserved.</span>
+      <span>Backend Developer | PHP Laravel Developer</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navbar scroll state
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const backdrop = document.getElementById('menuBackdrop');
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    backdrop.classList.remove('open');
+  }
+  navToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    backdrop.classList.toggle('open');
+  });
+  backdrop.addEventListener('click', closeMenu);
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  // Expertise bars fill on scroll
+  const bars = document.querySelectorAll('.bar-fill');
+  const barIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.width = entry.target.dataset.fill;
+        barIo.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.4});
+  bars.forEach(b => barIo.observe(b));
+
+  // Contact form (demo only, no invented backend)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.textContent = 'Message Ready ✓';
+    setTimeout(() => { btn.textContent = original; this.reset(); }, 2200);
+  });
+</script>
+</body>
+</html>
